@@ -9,7 +9,7 @@ export type LicenseInfo = {
   key: string;
   plan: Plan;
   expiresAt: string | null;
-  isValid: boolean;
+  valid: boolean;
 };
 
 function generateKeyString() {
@@ -18,7 +18,7 @@ function generateKeyString() {
   for (let i = 0; i < 12; i++) {
     key += chars.charAt(Math.floor(Math.random() * chars.length));
   }
-  return key.slice(0,4) + '-' + key.slice(4,8) + '-' + key.slice(8,12);
+  return `${key.slice(0,4)}-${key.slice(4,8)}-${key.slice(8,12)}`;
 }
 
 export function checkAdminPassword(password: string): boolean {
@@ -37,7 +37,7 @@ export async function issueKey({ plan, days }: { plan: Plan; days: number }): Pr
 }
 
 export async function verifyKey(key: string): Promise<LicenseInfo> {
-  if (!key) return { key, plan: 'trial', expiresAt: null, isValid: false };
+  if (!key) return { key, plan: 'trial', expiresAt: null, valid: false };
   
   const { data, error } = await supabase
     .from('license_keys')
@@ -46,11 +46,11 @@ export async function verifyKey(key: string): Promise<LicenseInfo> {
     .single();
     
   if (error || !data || !data.is_active) {
-    return { key, plan: 'trial', expiresAt: null, isValid: false };
+    return { key, plan: 'trial', expiresAt: null, valid: false };
   }
   
   // Update last_used_at
   await supabase.from('license_keys').update({ last_used_at: new Date().toISOString() }).eq('key', key);
   
-  return { key, plan: 'pro', expiresAt: null, isValid: true };
+  return { key, plan: 'pro', expiresAt: null, valid: true };
 }
