@@ -117,10 +117,6 @@ function RootShell({ children }: { children: ReactNode }) {
       </body>
     </html>
   );
-}
-
-import { LicenseGate } from "../components/license/LicenseGate";
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
