@@ -9,6 +9,7 @@ import { DialogueList } from "@/components/ass/DialogueList";
 import { StyleMergePanel } from "@/components/ass/StyleMergePanel";
 import { ExportDock } from "@/components/ass/ExportDock";
 import { ToolsDialog } from "@/components/ass/ToolsDialog";
+import { AdminDashboard } from "@/components/license/AdminDashboard";
 import { parseAssFile } from "@/lib/ass/parser";
 import { convertAndMergeAss } from "@/lib/ass/rescaler";
 import { SAMPLE_SOURCE_ASS_1080P, SAMPLE_TARGET_ASS_360P } from "@/lib/ass/samples";
@@ -159,6 +160,7 @@ function Index() {
           </div>
 
           <nav className="flex items-center gap-1.5">
+            <AdminDashboard />
             <Button asChild variant="ghost" size="sm" className="num gap-2 text-xs">
               <Link to="/editor">
                 <PenLine className="size-4" />
