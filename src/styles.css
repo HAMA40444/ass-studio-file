@@ -1,0 +1,295 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "KurdForest";
+  src: url("/__l5e/assets-v1/29ba8916-7307-4a9a-a82b-4472a592b4e5/KurdForest.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * ASS Studio — "Kali Terminal" design system
+ * Near-black blue-black shell, dragon-blue + electric-cyan signals,
+ * monospace chrome, scanlines and grid. All colors semantic oklch tokens.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --radius-3xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "Vazirmatn", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --shadow-glow: 0 0 0 1px var(--border-strong), 0 0 32px -8px var(--glow);
+  --shadow-panel:
+    0 0 0 1px oklch(1 0 0 / 4%) inset, 0 1px 0 0 oklch(1 0 0 / 5%) inset,
+    0 24px 60px -34px oklch(0 0 0 / 95%);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Kali-style blue-black shell */
+  --background: oklch(0.15 0.021 254);
+  --foreground: oklch(0.94 0.012 220);
+
+  --surface: oklch(0.185 0.023 254);
+  --surface-raised: oklch(0.225 0.026 254);
+
+  --card: oklch(0.185 0.023 254);
+  --card-foreground: oklch(0.94 0.012 220);
+  --popover: oklch(0.2 0.024 254);
+  --popover-foreground: oklch(0.94 0.012 220);
+
+  /* electric cyan — the terminal signal */
+  --primary: oklch(0.82 0.145 196);
+  --primary-foreground: oklch(0.16 0.03 220);
+
+  --secondary: oklch(0.245 0.028 254);
+  --secondary-foreground: oklch(0.93 0.012 220);
+
+  --muted: oklch(0.225 0.024 254);
+  --muted-foreground: oklch(0.7 0.024 232);
+
+  /* dragon blue */
+  --accent: oklch(0.66 0.175 259);
+  --accent-foreground: oklch(0.98 0.01 250);
+
+  --destructive: oklch(0.64 0.215 20);
+  --destructive-foreground: oklch(0.98 0.01 250);
+
+  --success: oklch(0.82 0.2 145);
+  --success-foreground: oklch(0.18 0.05 150);
+
+  --warning: oklch(0.83 0.16 88);
+  --warning-foreground: oklch(0.19 0.04 70);
+
+  --border: oklch(0.82 0.145 196 / 12%);
+  --border-strong: oklch(0.82 0.145 196 / 26%);
+  --input: oklch(0.82 0.145 196 / 18%);
+  --ring: oklch(0.82 0.145 196 / 55%);
+
+  --glow: oklch(0.82 0.145 196 / 30%);
+
+  --gradient-hero: radial-gradient(
+      120% 90% at 88% -10%,
+      oklch(0.82 0.145 196 / 16%) 0%,
+      transparent 58%
+    ),
+    radial-gradient(100% 80% at 6% 0%, oklch(0.66 0.175 259 / 22%) 0%, transparent 56%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.86 0.14 188), oklch(0.66 0.175 259));
+  --gradient-accent: linear-gradient(135deg, oklch(0.7 0.18 262), oklch(0.6 0.2 292));
+  --grid-line: oklch(0.82 0.145 196 / 6%);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image:
+      linear-gradient(to right, oklch(0.82 0.145 196 / 3.5%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.82 0.145 196 / 3.5%) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.13 0.02 254);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.82 0.145 196 / 22%);
+    border-radius: 2px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.82 0.145 196 / 45%);
+    background-clip: content-box;
+  }
+}
+
+@utility bg-hero-glow {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-gradient-accent {
+  background-image: var(--gradient-accent);
+}
+
+@utility text-gradient-primary {
+  background-image: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Terminal-style panel: hairline cyan frame + inner glow */
+@utility panel {
+  position: relative;
+  background-color: color-mix(in oklab, var(--surface) 96%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Faint scanline overlay for the "CRT terminal" feel */
+@utility scanlines {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      oklch(1 0 0 / 2.2%) 0px,
+      oklch(1 0 0 / 2.2%) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    opacity: 0.6;
+  }
+}
+
+/* Window chrome dots like a terminal titlebar */
+@utility term-dots {
+  display: inline-flex;
+  gap: 5px;
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--destructive);
+    box-shadow:
+      13px 0 0 var(--warning),
+      26px 0 0 var(--success);
+  }
+}
+
+@utility glow-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility grid-canvas {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 10% 10%;
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+/* Terminal prompt label: root@ass-studio:~# */
+@utility prompt {
+  font-family: var(--font-mono);
+  direction: ltr;
+  color: var(--primary);
+  &::before {
+    content: "❯ ";
+    color: var(--success);
+  }
+}
+
+@utility caret {
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 0.5ch;
+    height: 1em;
+    margin-inline-start: 0.25ch;
+    vertical-align: -0.15em;
+    background: var(--primary);
+    animation: term-blink 1.05s steps(1) infinite;
+  }
+}
+
+@keyframes term-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility ass-preview-text {
+  font-family: "KurdForest", var(--font-sans);
+  text-shadow:
+    0 0 3px oklch(0 0 0 / 90%),
+    0 1px 2px oklch(0 0 0 / 80%);
+}
