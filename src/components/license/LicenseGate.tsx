@@ -2,6 +2,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { verifyLicense } from "../../lib/license.functions";
+import { AdminDashboard } from "./AdminDashboard";
 
 const STORAGE_KEY = "ass-studio:license";
 /** Offline grace: keep working this long between server re-checks. */
@@ -161,8 +162,9 @@ export function LicenseGate({ children }: { children: ReactNode }) {
             </button>
           </form>
 
-          <p className="mt-5 font-mono text-[11px] text-muted-foreground">
-            کلیل بە شێوەی offline پشکنین دەکرێت — هیچ داتایەک نانێردرێت جگە لە کلیل.
+          <p className="mt-5 font-mono text-[11px] text-muted-foreground flex items-center justify-between">
+            <span>کلیل بە شێوەی ئۆفلاین پشکنین دەکرێت - هیچ داتایەک نانێردرێت جگە لە کلیل.</span>
+            <AdminDashboard />
           </p>
         </div>
       </div>
