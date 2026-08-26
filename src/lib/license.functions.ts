@@ -1,7 +1,11 @@
-﻿import { createServerFn } from '@tanstack/react-start';
+import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 
-const verifySchema = z.object({ key: z.string().min(1).max(64) });
+const verifySchema = z.object({ 
+  key: z.string().min(1).max(64),
+  ip: z.string().optional(),
+  agent: z.string().optional()
+});
 
 const issueSchema = z.object({
   password: z.string().min(1).max(200),
@@ -23,7 +27,7 @@ export const verifyLicense = createServerFn({ method: 'POST' })
   .validator((data: unknown) => verifySchema.parse(data))
   .handler(async ({ data }) => {
     const { verifyKey } = await import('./license/keys.server');
-    return verifyKey(data.key);
+    return verifyKey(data.key, data.ip, data.agent);
   });
 
 export const issueLicenses = createServerFn({ method: 'POST' })

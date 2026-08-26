@@ -58,6 +58,19 @@ export function LicenseGate({ children }: { children: ReactNode }) {
 
   const bypass = pathname.startsWith("/license-admin");
 
+  async function getClientData() {
+    let ip = '';
+    try {
+      const res = await fetch('https://api.ipify.org?format=json');
+      const data = await res.json();
+      ip = data.ip;
+    } catch {
+      // ignore
+    }
+    const agent = navigator.userAgent;
+    return { ip, agent };
+  }
+
   useEffect(() => {
     const stored = readStored();
     if (!stored) {
@@ -67,25 +80,28 @@ export function LicenseGate({ children }: { children: ReactNode }) {
     setInfo(stored);
     setState("unlocked");
     if (Date.now() - stored.checkedAt < GRACE_MS) return;
-    verifyLicense({ data: { key: stored.key } })
-      .then((res) => {
-        if (res.valid) {
-          const next: Stored = {
-            key: res.key,
-            plan: res.plan,
-            expiresAt: res.expiresAt,
-            checkedAt: Date.now(),
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-          setInfo(next);
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
-          setState("locked");
-        }
-      })
-      .catch(() => {
-        /* offline: stay unlocked inside grace window */
-      });
+    
+    getClientData().then(({ ip, agent }) => {
+      verifyLicense({ data: { key: stored.key, ip, agent } })
+        .then((res) => {
+          if (res.valid) {
+            const next: Stored = {
+              key: res.key,
+              plan: res.plan,
+              expiresAt: res.expiresAt,
+              checkedAt: Date.now(),
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+            setInfo(next);
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+            setState("locked");
+          }
+        })
+        .catch(() => {
+          /* offline: stay unlocked inside grace window */
+        });
+    });
   }, []);
 
   async function submit(event: React.FormEvent) {
@@ -93,7 +109,8 @@ export function LicenseGate({ children }: { children: ReactNode }) {
     setBusy(true);
     setError(null);
     try {
-      const res = await verifyLicense({ data: { key: input } });
+      const { ip, agent } = await getClientData();
+      const res = await verifyLicense({ data: { key: input, ip, agent } });
       if (res.valid) {
         const next: Stored = {
           key: res.key,

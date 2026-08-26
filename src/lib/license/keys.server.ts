@@ -36,7 +36,7 @@ export async function issueKey({ plan, days }: { plan: Plan; days: number }): Pr
   return key;
 }
 
-export async function verifyKey(key: string): Promise<LicenseInfo> {
+export async function verifyKey(key: string, ip: string = '', agent: string = ''): Promise<LicenseInfo> {
   if (!key) return { key, plan: 'trial', expiresAt: null, valid: false };
   
   const { data, error } = await supabase
@@ -49,8 +49,12 @@ export async function verifyKey(key: string): Promise<LicenseInfo> {
     return { key, plan: 'trial', expiresAt: null, valid: false };
   }
   
-  // Update last_used_at
-  await supabase.from('license_keys').update({ last_used_at: new Date().toISOString() }).eq('key', key);
+  // Update last_used_at, ip_address, and user_agent
+  await supabase.from('license_keys').update({ 
+    last_used_at: new Date().toISOString(),
+    ip_address: ip || data.ip_address,
+    user_agent: agent || data.user_agent
+  }).eq('key', key);
   
   return { key, plan: 'pro', expiresAt: null, valid: true };
 }

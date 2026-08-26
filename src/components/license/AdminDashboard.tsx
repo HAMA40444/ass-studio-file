@@ -1,10 +1,17 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { KeyRound, ShieldAlert, Trash2, LogOut } from 'lucide-react';
 import { issueLicenses, getLicenses, revokeLicense } from '@/lib/license.functions';
 
-type DbKey = { key: string; is_active: boolean; created_at: string; last_used_at: string | null };
+type DbKey = { 
+  key: string; 
+  is_active: boolean; 
+  created_at: string; 
+  last_used_at: string | null;
+  ip_address: string | null;
+  user_agent: string | null;
+};
 
 export function AdminDashboard({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [password, setPassword] = useState('');
@@ -72,7 +79,7 @@ export function AdminDashboard({ open, onOpenChange }: { open: boolean; onOpenCh
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className='max-w-4xl max-h-[90vh] overflow-y-auto bg-background/95 backdrop-blur-xl border-border-strong'>
+      <DialogContent className='max-w-6xl max-h-[90vh] overflow-y-auto bg-background/95 backdrop-blur-xl border-border-strong'>
         <DialogHeader>
           <DialogTitle className='text-xl sm:text-2xl font-bold flex items-center gap-2'>
             <ShieldAlert className='size-6 text-primary'/> 
@@ -119,11 +126,13 @@ export function AdminDashboard({ open, onOpenChange }: { open: boolean; onOpenCh
             
             <div className='bg-surface-raised rounded-xl border border-border-strong overflow-hidden'>
               <div className='overflow-x-auto'>
-                <table className='w-full text-right min-w-[500px]'>
+                <table className='w-full text-right min-w-[700px]'>
                   <thead className='bg-background/50 border-b border-border-strong'>
                     <tr>
                       <th className='p-3 font-semibold'>کلیل (Key)</th>
                       <th className='p-3 font-semibold'>کاتی دروستکردن</th>
+                      <th className='p-3 font-semibold'>IP ئایپی</th>
+                      <th className='p-3 font-semibold'>ئامێر (Browser)</th>
                       <th className='p-3 font-semibold'>دۆخ</th>
                       <th className='p-3 font-semibold'>سڕینەوە</th>
                     </tr>
@@ -133,6 +142,8 @@ export function AdminDashboard({ open, onOpenChange }: { open: boolean; onOpenCh
                       <tr key={k.key} className='hover:bg-background/40 transition-colors'>
                         <td className='p-3 font-mono text-sm' dir='ltr'>{k.key}</td>
                         <td className='p-3 text-xs text-muted-foreground'>{new Date(k.created_at).toLocaleString()}</td>
+                        <td className='p-3 font-mono text-xs text-primary'>{k.ip_address || '-'}</td>
+                        <td className='p-3 text-[10px] text-muted-foreground max-w-[200px] truncate' title={k.user_agent || ''}>{k.user_agent || '-'}</td>
                         <td className='p-3'>
                           {k.is_active ? 
                             <span className='px-2 py-1 bg-green-500/20 text-green-500 rounded text-[10px]'>چالاکە</span> :
@@ -147,7 +158,7 @@ export function AdminDashboard({ open, onOpenChange }: { open: boolean; onOpenCh
                       </tr>
                     ))}
                     {keys.length === 0 && (
-                      <tr><td colSpan={4} className='p-8 text-center text-muted-foreground'>هیچ کلیلێک بوونی نییە</td></tr>
+                      <tr><td colSpan={6} className='p-8 text-center text-muted-foreground'>هیچ کلیلێک بوونی نییە</td></tr>
                     )}
                   </tbody>
                 </table>
