@@ -6,8 +6,7 @@ import { issueLicenses, getLicenses, revokeLicense } from '@/lib/license.functio
 
 type DbKey = { key: string; is_active: boolean; created_at: string; last_used_at: string | null };
 
-export function AdminDashboard() {
-  const [open, setOpen] = useState(false);
+export function AdminDashboard({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [password, setPassword] = useState('');
   const [loggedIn, setLoggedIn] = useState(false);
   const [keys, setKeys] = useState<DbKey[]>([]);
@@ -72,13 +71,7 @@ export function AdminDashboard() {
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant='outline' size='sm' className='gap-2 sm:flex' title='بەشی ئادمین'>
-          <ShieldAlert className='size-4 text-primary' />
-          <span className='hidden sm:inline'>ئادمین</span>
-        </Button>
-      </DialogTrigger>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='max-w-4xl max-h-[90vh] overflow-y-auto bg-background/95 backdrop-blur-xl border-border-strong'>
         <DialogHeader>
           <DialogTitle className='text-xl sm:text-2xl font-bold flex items-center gap-2'>

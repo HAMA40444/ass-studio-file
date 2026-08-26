@@ -51,6 +51,8 @@ const DEFAULT_OPTIONS: ScaleOptions = {
 };
 
 function Index() {
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [adminClicks, setAdminClicks] = useState(0);
   const [sourceFile, setSourceFile] = useState<ParsedAssFile | null>(null);
   const [targetFile, setTargetFile] = useState<ParsedAssFile | null>(null);
   const [exportName, setExportName] = useState("");
@@ -150,7 +152,17 @@ function Index() {
               <Wand2 className="size-4.5" />
             </span>
             <div className="leading-tight">
-              <div className="num text-xs font-bold text-primary">
+              <div 
+                className="num text-xs font-bold text-primary cursor-pointer select-none"
+                onClick={() => {
+                  if (adminClicks >= 2) {
+                    setAdminOpen(true);
+                    setAdminClicks(0);
+                  } else {
+                    setAdminClicks(c => c + 1);
+                  }
+                }}
+              >
                 root@ass-studio<span className="text-muted-foreground">:~#</span>
               </div>
               <div className="num text-[10px] tracking-wide text-muted-foreground">
@@ -160,7 +172,6 @@ function Index() {
           </div>
 
           <nav className="flex items-center gap-1.5">
-            <AdminDashboard />
             <Button asChild variant="ghost" size="sm" className="num gap-2 text-xs">
               <Link to="/editor">
                 <PenLine className="size-4" />
@@ -292,14 +303,6 @@ function Index() {
           }}
           onClearTarget={() => setTargetFile(null)}
           onSwap={() => {
-            const temp = sourceFile;
-            setSourceFile(targetFile);
-            setTargetFile(temp);
-            if (targetFile) {
-              setSrcX(targetFile.scriptInfo.playResX || 1920);
-              setSrcY(targetFile.scriptInfo.playResY || 1080);
-              setSelectedIds(targetFile.dialogues.map((d) => d.id));
-            } else {
               setSelectedIds([]);
             }
             if (temp) {
@@ -385,6 +388,8 @@ function Index() {
           </p>
         </div>
       </footer>
+
+      <AdminDashboard open={adminOpen} onOpenChange={setAdminOpen} />
 
       <ToolsDialog
         key={toolsTab}

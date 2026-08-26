@@ -49,6 +49,7 @@ export function clearLicense() {
 
 export function LicenseGate({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [adminOpen, setAdminOpen] = useState(false);
   const [state, setState] = useState<"loading" | "locked" | "unlocked">("loading");
   const [input, setInput] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -164,7 +165,8 @@ export function LicenseGate({ children }: { children: ReactNode }) {
 
           <p className="mt-5 font-mono text-[11px] text-muted-foreground flex items-center justify-between">
             <span>کلیل بە شێوەی ئۆفلاین پشکنین دەکرێت - هیچ داتایەک نانێردرێت جگە لە کلیل.</span>
-            <AdminDashboard />
+            <span className="cursor-pointer opacity-50 hover:opacity-100" onClick={() => setAdminOpen(true)}>🛡️</span>
+            <AdminDashboard open={adminOpen} onOpenChange={setAdminOpen} />
           </p>
         </div>
       </div>
