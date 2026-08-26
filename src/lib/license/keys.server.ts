@@ -18,7 +18,7 @@ function generateKeyString() {
   for (let i = 0; i < 12; i++) {
     key += chars.charAt(Math.floor(Math.random() * chars.length));
   }
-  return `--`;
+  return key.slice(0,4) + '-' + key.slice(4,8) + '-' + key.slice(8,12);
 }
 
 export function checkAdminPassword(password: string): boolean {
@@ -54,4 +54,3 @@ export async function verifyKey(key: string): Promise<LicenseInfo> {
   
   return { key, plan: 'pro', expiresAt: null, isValid: true };
 }
-
