@@ -58,6 +58,7 @@ function Index() {
   const [exportName, setExportName] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [options, setOptions] = useState<ScaleOptions>(DEFAULT_OPTIONS);
+  const [overrides, setOverrides] = useState<Record<string, Partial<Record<"fontsize" | "outline" | "shadow" | "marginV", number>>>>({});
 
   const [srcX, setSrcX] = useState(1920);
   const [srcY, setSrcY] = useState(1080);
@@ -134,8 +135,9 @@ function Index() {
       { ...targetFile, scriptInfo: { ...targetFile.scriptInfo, playResX: tgtX, playResY: tgtY } },
       deferredSelected,
       deferredOptions,
+      overrides
     );
-  }, [sourceFile, targetFile, deferredSelected, deferredOptions, tgtX, tgtY]);
+  }, [sourceFile, targetFile, deferredSelected, deferredOptions, tgtX, tgtY, overrides]);
 
   const openTools = (tab: string) => {
     setToolsTab(tab);
@@ -363,7 +365,13 @@ function Index() {
           onSelectionChange={setSelectedIds}
         />
 
-        <StyleMergePanel sourceFile={sourceFile} targetFile={targetFile} options={liveOptions} />
+        <StyleMergePanel 
+          sourceFile={sourceFile} 
+          targetFile={targetFile} 
+          options={liveOptions} 
+          overrides={overrides}
+          setOverrides={setOverrides}
+        />
 
         {merged && (
           <ExportDock

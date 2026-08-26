@@ -142,20 +142,21 @@ export function StyleMergePanel({
   sourceFile,
   targetFile,
   options,
+  overrides,
+  setOverrides,
 }: {
   sourceFile: ParsedAssFile | null;
   targetFile: ParsedAssFile | null;
   options: ScaleOptions;
+  overrides: Record<string, Partial<Record<"fontsize" | "outline" | "shadow" | "marginV", number>>>;
+  setOverrides: React.Dispatch<React.SetStateAction<Record<string, Partial<Record<"fontsize" | "outline" | "shadow" | "marginV", number>>>>>;
 }) {
-  // Track user overrides: styleName -> { field -> value }
-  const [overrides, setOverrides] = useState<Record<string, Partial<Record<"fontsize" | "outline" | "shadow" | "marginV", number>>>>({}); 
-
   const handleEdit = useCallback((styleName: string, field: "fontsize" | "outline" | "shadow" | "marginV", value: number) => {
     setOverrides((prev) => ({
       ...prev,
       [styleName]: { ...prev[styleName], [field]: value },
     }));
-  }, []);
+  }, [setOverrides]);
 
   const rows = useMemo(() => {
     if (!sourceFile) return [];
@@ -166,7 +167,7 @@ export function StyleMergePanel({
         options.scaleX,
         options.scaleY,
         options.roundDecimals,
-        options.enforceKurdForestFont !== false,
+        options.fontOverride || '',
       );
       // Apply user overrides
       const ov = overrides[s.name];

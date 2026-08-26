@@ -230,7 +230,8 @@ export function convertAndMergeAss(
   source: ParsedAssFile,
   target: ParsedAssFile,
   selectedDialogueIds: string[],
-  options: ScaleOptions
+  options: ScaleOptions,
+  styleOverrides: Record<string, Partial<AssStyle>> = {}
 ): {
   mergedFile: ParsedAssFile;
   mergedContent: string;
@@ -250,33 +251,47 @@ export function convertAndMergeAss(
   // Identify styles referenced by selected dialogues
   const usedStyleNames = new Set(dialoguesToProcess.map((d) => d.style));
 
-  // Copy target styles and enforce fontOverride if enabled (except Logo-KurdForest)
-  const newTargetStyles = target.styles.map((st) => {
-    if (fontOverride && st.name.trim().toLowerCase() !== 'logo-kurdforest') {
-      return { ...st, fontname: fontOverride };
+  // Start with target styles, but we will overwrite them if they come from source
+  const targetStyleMap = new Map(target.styles.map((s) => {
+    // Apply global font override to original target styles too if they aren't Logo
+    if (fontOverride && s.name.trim().toLowerCase() !== 'logo-kurdforest') {
+      return [s.name, { ...s, fontname: fontOverride }];
     }
-    return { ...st };
-  });
-
-  const targetStyleMap = new Map(newTargetStyles.map((s) => [s.name, s]));
+    return [s.name, { ...s }];
+  }));
+  
   let scaledStylesCount = 0;
   let transplantedStylesCount = 0;
 
-  // Rescale and merge missing styles from Source to Target
+  // Rescale and merge styles from Source to Target
   if (options.scaleStyles) {
     for (const sourceStyle of source.styles) {
       if (usedStyleNames.has(sourceStyle.name) || options.autoMergeMissingStyles) {
-        const scaled = scaleStyle(sourceStyle, scaleX, scaleY, options.roundDecimals, fontOverride);
+        let scaled = scaleStyle(sourceStyle, scaleX, scaleY, options.roundDecimals, fontOverride);
         scaledStylesCount++;
 
-        if (!targetStyleMap.has(sourceStyle.name)) {
-          newTargetStyles.push(scaled);
-          targetStyleMap.set(scaled.name, scaled);
+        // Apply specific user overrides for this style
+        const ov = styleOverrides[scaled.name];
+        if (ov) {
+          scaled = {
+            ...scaled,
+            fontsize: ov.fontsize ?? scaled.fontsize,
+            outline: ov.outline ?? scaled.outline,
+            shadow: ov.shadow ?? scaled.shadow,
+            marginV: ov.marginV ?? scaled.marginV,
+          };
+        }
+
+        if (!targetStyleMap.has(scaled.name)) {
           transplantedStylesCount++;
         }
+        // ALWAYS overwrite/set the style in the map so it reflects the scaled source!
+        targetStyleMap.set(scaled.name, scaled);
       }
     }
   }
+
+  const newTargetStyles = Array.from(targetStyleMap.values());
 
   // Rescale selected dialogues
   const scaledDialogues: AssDialogue[] = dialoguesToProcess.map((d, index) => {
