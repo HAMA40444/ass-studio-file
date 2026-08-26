@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EditorRouteImport } from './routes/editor'
-import { Route as LicenseAdminRouteImport } from './routes/license-admin'
 import { Route as ToolsRouteImport } from './routes/tools'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,11 +23,6 @@ const EditorRoute = EditorRouteImport.update({
   path: '/editor',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LicenseAdminRoute = LicenseAdminRouteImport.update({
-  id: '/license-admin',
-  path: '/license-admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ToolsRoute = ToolsRouteImport.update({
   id: '/tools',
   path: '/tools',
@@ -38,34 +32,30 @@ const ToolsRoute = ToolsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/editor': typeof EditorRoute
-  '/license-admin': typeof LicenseAdminRoute
   '/tools': typeof ToolsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/editor': typeof EditorRoute
-  '/license-admin': typeof LicenseAdminRoute
   '/tools': typeof ToolsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/editor': typeof EditorRoute
-  '/license-admin': typeof LicenseAdminRoute
   '/tools': typeof ToolsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/editor' | '/license-admin' | '/tools'
+  fullPaths: '/' | '/editor' | '/tools'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/editor' | '/license-admin' | '/tools'
-  id: '__root__' | '/' | '/editor' | '/license-admin' | '/tools'
+  to: '/' | '/editor' | '/tools'
+  id: '__root__' | '/' | '/editor' | '/tools'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EditorRoute: typeof EditorRoute
-  LicenseAdminRoute: typeof LicenseAdminRoute
   ToolsRoute: typeof ToolsRoute
 }
 
@@ -85,13 +75,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EditorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/license-admin': {
-      id: '/license-admin'
-      path: '/license-admin'
-      fullPath: '/license-admin'
-      preLoaderRoute: typeof LicenseAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/tools': {
       id: '/tools'
       path: '/tools'
@@ -105,7 +88,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EditorRoute: EditorRoute,
-  LicenseAdminRoute: LicenseAdminRoute,
   ToolsRoute: ToolsRoute,
 }
 export const routeTree = rootRouteImport

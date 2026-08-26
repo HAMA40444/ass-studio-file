@@ -303,12 +303,8 @@ function Index() {
           }}
           onClearTarget={() => setTargetFile(null)}
           onSwap={() => {
-              setSelectedIds([]);
-            }
-            if (temp) {
-              setTgtX(temp.scriptInfo.playResX || 1920);
-              setTgtY(temp.scriptInfo.playResY || 1080);
-            }
+            swap();
+            setOptions(DEFAULT_OPTIONS);
           }}
           sourceTemplates={
             <>
