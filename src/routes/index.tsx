@@ -289,7 +289,44 @@ function Index() {
             setSelectedIds([]);
           }}
           onClearTarget={() => setTargetFile(null)}
-          onSwap={swap}
+          onSwap={() => {
+            const temp = sourceFile;
+            setSourceFile(targetFile);
+            setTargetFile(temp);
+            if (targetFile) {
+              setSrcX(targetFile.scriptInfo.playResX || 1920);
+              setSrcY(targetFile.scriptInfo.playResY || 1080);
+              setSelectedIds(targetFile.dialogues.map((d) => d.id));
+            } else {
+              setSelectedIds([]);
+            }
+            if (temp) {
+              setTgtX(temp.scriptInfo.playResX || 1920);
+              setTgtY(temp.scriptInfo.playResY || 1080);
+            }
+          }}
+          sourceTemplates={
+            <>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2 text-xs"
+                onClick={() => handleSource(parseAssFile(OWNER_SOURCE_ASS, "Owner_1080p.ass"))}
+              >
+                <Zap className="size-3 text-primary" />
+                دانانی فایلی Owner
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2 text-xs"
+                onClick={() => handleSource(parseAssFile(OWNER_HAMA_ASS, "Hama_1080p.ass"))}
+              >
+                <Zap className="size-3 text-accent" />
+                دانانی فایلی Hama
+              </Button>
+            </>
+          }
         />
 
         <ResolutionPanel

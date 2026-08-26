@@ -12,9 +12,10 @@ interface DropZoneProps {
   file: ParsedAssFile | null;
   onFile: (file: ParsedAssFile) => void;
   onClear: () => void;
+  templates?: React.ReactNode;
 }
 
-function DropZone({ label, hint, tone, file, onFile, onClear }: DropZoneProps) {
+function DropZone({ label, hint, tone, file, onFile, onClear, templates }: DropZoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
@@ -48,33 +49,37 @@ function DropZone({ label, hint, tone, file, onFile, onClear }: DropZoneProps) {
           tone === "primary" ? "bg-gradient-primary" : "bg-gradient-accent",
         )}
       />
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                "inline-flex size-8 items-center justify-center rounded-lg",
-                tone === "primary"
-                  ? "bg-primary/15 text-primary"
-                  : "bg-accent/15 text-accent",
-              )}
-            >
-              <FileText className="size-4" />
-            </span>
-            <h3 className="text-base font-bold">{label}</h3>
+
+      <header className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span
+            className={cn(
+              "inline-flex size-8 items-center justify-center rounded-lg",
+              tone === "primary" ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent",
+            )}
+          >
+            <FileText className="size-4" />
+          </span>
+          <div>
+            <h2 className="font-bold">{label}</h2>
+            <p className="text-[10px] text-muted-foreground sm:text-xs">{hint}</p>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{hint}</p>
         </div>
         {file && (
           <button
             onClick={onClear}
-            aria-label="سڕینەوەی فایل"
-            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-surface-raised hover:text-foreground"
           >
             <X className="size-4" />
           </button>
         )}
-      </div>
+      </header>
+
+      {templates && !file && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {templates}
+        </div>
+      )}
 
       <input
         ref={inputRef}
@@ -132,6 +137,7 @@ interface UploadPanelProps {
   onClearSource: () => void;
   onClearTarget: () => void;
   onSwap: () => void;
+  sourceTemplates?: React.ReactNode;
 }
 
 export function UploadPanel({
@@ -142,20 +148,22 @@ export function UploadPanel({
   onClearSource,
   onClearTarget,
   onSwap,
+  sourceTemplates,
 }: UploadPanelProps) {
   return (
     <div className="relative grid gap-4 lg:grid-cols-2">
       <DropZone
         label="فایلی سەرچاوە (١)"
-        hint="ئەو فایلەی ستایل و دێڕەکانی لێ دەگوازرێنەوە — بۆ نموونە 1080p"
+        hint="ئەو فایلەی ستایل و دێڕەکانی لێ دەگوازرێتەوە - بۆ نموونە 1080p"
         tone="primary"
         file={sourceFile}
         onFile={onSourceChange}
         onClear={onClearSource}
+        templates={sourceTemplates}
       />
       <DropZone
         label="فایلی ئامانج (٢)"
-        hint="ئەو فایلەی هەموو شتێک بۆی دەگوازرێت و ڕێزۆلوشنی دەپارێزرێت"
+        hint="ئەو فایلەی هەموو شتێک بۆی دەگوازرێت و ڕیزۆلوشنی دەپارێزێت"
         tone="accent"
         file={targetFile}
         onFile={onTargetChange}
