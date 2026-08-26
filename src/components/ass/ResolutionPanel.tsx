@@ -153,20 +153,27 @@ export function ResolutionPanel({
             </label>
           ))}
 
-          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-3.5 py-3">
+          <div className="flex flex-col justify-center gap-2 rounded-xl border border-primary/25 bg-primary/5 px-3.5 py-3">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 truncate text-sm font-semibold">
-                <Type className="size-3.5 text-primary" /> فۆنتی KurdForest
+                <Type className="size-3.5 text-primary" /> گۆڕینی فۆنت
               </div>
-              <div className="truncate text-[11px] text-muted-foreground">
-                جگە لە ستایلی Logo-KurdForest
+              <div className="truncate text-[11px] text-muted-foreground mt-0.5">
+                جگە لە لۆگۆ ئەوانی تر دەگۆڕێت
               </div>
             </div>
-            <Switch
-              checked={options.enforceKurdForestFont !== false}
-              onCheckedChange={(v) => set("enforceKurdForestFont", v)}
-            />
-          </label>
+            <select
+              value={options.fontOverride || ""}
+              onChange={(e) => set("fontOverride", e.target.value)}
+              className="w-full bg-background/80 border border-border-strong rounded-lg p-2 text-xs outline-none focus:border-primary transition-colors cursor-pointer"
+            >
+              <option value="KurdForest">KurdForest</option>
+              <option value="Speda Bold">Speda Bold</option>
+              <option value="Speda">Speda</option>
+              <option value="UniSIRWAN DIN NEXT BOLD">UniSIRWAN</option>
+              <option value="">(وەک خۆی بمێنێتەوە)</option>
+            </select>
+          </div>
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">

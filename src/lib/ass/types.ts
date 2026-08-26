@@ -72,5 +72,5 @@ export interface ScaleOptions {
   autoMergeMissingStyles: boolean;
   roundDecimals: number;
   insertPosition?: 'start' | 'end';
-  enforceKurdForestFont?: boolean;
+  fontOverride?: string;
 }

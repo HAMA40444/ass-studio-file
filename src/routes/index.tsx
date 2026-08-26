@@ -47,7 +47,7 @@ const DEFAULT_OPTIONS: ScaleOptions = {
   autoMergeMissingStyles: true,
   roundDecimals: 2,
   insertPosition: "start",
-  enforceKurdForestFont: true,
+  fontOverride: "KurdForest",
 };
 
 function Index() {

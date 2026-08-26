@@ -18,11 +18,11 @@ export function scaleStyle(
   scaleX: number,
   scaleY: number,
   decimals: number = 2,
-  enforceKurdForest: boolean = true
+  fontOverride: string = ''
 ): AssStyle {
   const fontname =
-    enforceKurdForest && style.name.trim().toLowerCase() !== 'logo-kurdforest'
-      ? 'KurdForest'
+    fontOverride && style.name.trim().toLowerCase() !== 'logo-kurdforest'
+      ? fontOverride
       : style.fontname;
 
   return {
@@ -240,7 +240,7 @@ export function convertAndMergeAss(
 } {
   const scaleX = options.scaleX;
   const scaleY = options.scaleY;
-  const enforceKurdForest = options.enforceKurdForestFont !== false;
+  const fontOverride = options.fontOverride ?? '';
 
   // Filter selected dialogues from source
   const dialoguesToProcess = source.dialogues.filter(
@@ -250,25 +250,23 @@ export function convertAndMergeAss(
   // Identify styles referenced by selected dialogues
   const usedStyleNames = new Set(dialoguesToProcess.map((d) => d.style));
 
-  // Copy target styles and enforce KurdForest if enabled (except Logo-KurdForest)
+  // Copy target styles and enforce fontOverride if enabled (except Logo-KurdForest)
   const newTargetStyles = target.styles.map((st) => {
-    if (enforceKurdForest && st.name.trim().toLowerCase() !== 'logo-kurdforest') {
-      return { ...st, fontname: 'KurdForest' };
+    if (fontOverride && st.name.trim().toLowerCase() !== 'logo-kurdforest') {
+      return { ...st, fontname: fontOverride };
     }
     return { ...st };
   });
 
-  const targetStyleMap = new Map<string, AssStyle>();
-  newTargetStyles.forEach((s) => targetStyleMap.set(s.name, s));
-
-  let transplantedStylesCount = 0;
+  const targetStyleMap = new Map(newTargetStyles.map((s) => [s.name, s]));
   let scaledStylesCount = 0;
+  let transplantedStylesCount = 0;
 
   // Rescale and merge missing styles from Source to Target
   if (options.scaleStyles) {
     for (const sourceStyle of source.styles) {
       if (usedStyleNames.has(sourceStyle.name) || options.autoMergeMissingStyles) {
-        const scaled = scaleStyle(sourceStyle, scaleX, scaleY, options.roundDecimals, enforceKurdForest);
+        const scaled = scaleStyle(sourceStyle, scaleX, scaleY, options.roundDecimals, fontOverride);
         scaledStylesCount++;
 
         if (!targetStyleMap.has(sourceStyle.name)) {
@@ -330,10 +328,10 @@ export function scaleStandaloneAss(
 } {
   const scaleX = targetResX / source.scriptInfo.playResX;
   const scaleY = targetResY / source.scriptInfo.playResY;
-  const enforceKurdForest = options.enforceKurdForestFont !== false;
+  const fontOverride = options.fontOverride ?? '';
 
   const scaledStyles = source.styles.map((s) =>
-    scaleStyle(s, scaleX, scaleY, options.roundDecimals, enforceKurdForest)
+    scaleStyle(s, scaleX, scaleY, options.roundDecimals, fontOverride)
   );
 
   const scaledDialogues = source.dialogues.map((d) => ({
