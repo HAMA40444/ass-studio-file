@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { LicenseGate } from "../components/license/LicenseGate";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "../components/ui/sonner";
@@ -118,13 +119,16 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+import { LicenseGate } from "../components/license/LicenseGate";
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LicenseGate>
+        <Outlet />
+      </LicenseGate>
     </QueryClientProvider>
   );
 }

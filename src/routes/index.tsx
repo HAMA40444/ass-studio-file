@@ -65,8 +65,8 @@ function Index() {
   const [toolsTab, setToolsTab] = useState("guide");
 
   const loadSample = () => {
-    const s = parseAssFile(OWNER_SOURCE_ASS, "Owner_1080p.ass");
-    const t = parseAssFile(OWNER_HAMA_ASS, "Hama_1080p.ass");
+    const s = parseAssFile(SAMPLE_SOURCE_ASS_1080P, "Sample_1080p.ass");
+    const t = parseAssFile(SAMPLE_TARGET_ASS_360P, "Sample_360p.ass");
     setSourceFile(s);
     setTargetFile(t);
     setSrcX(s.scriptInfo.playResX);
