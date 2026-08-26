@@ -1,4 +1,4 @@
-﻿import { supabase } from '../supabase';
+import { supabase } from '../supabase';
 
 const ADMIN_PASSWORD = process.env.LICENSE_ADMIN_PASSWORD || '';
 
@@ -32,7 +32,7 @@ export async function issueKey({ plan, days }: { plan: Plan; days: number }): Pr
     key,
     is_active: true,
   });
-  if (error) throw new Error('Failed to create key');
+  if (error) throw new Error(error.message || 'Failed to create key');
   return key;
 }
 
